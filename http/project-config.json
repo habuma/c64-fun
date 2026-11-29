@@ -1,0 +1,15 @@
+{
+    "name": "http",
+    "description": "Project http",
+    "toolkit": "oscar64",
+    "sources": [
+        "src/main.c"
+    ],
+    "build": "debug",
+    "definitions": [],
+    "includes": [
+        "lib/ultimate-uci-oscar64/include"
+    ],
+    "args": [],
+    "compiler": ""
+}
