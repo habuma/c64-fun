@@ -1,13 +1,24 @@
 {
+    "version": "2.0.0",
     "tasks": [
         {
             "type": "vs64",
             "action": "build",
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
+            "group": { "kind": "build", "isDefault": true },
             "label": "build project"
+        },
+        {
+            "label": "run on C64U",
+            "type": "shell",
+            "command": "curl --fail-with-body -sS -m 30 -X POST -H 'Content-Type: application/octet-stream' --data-binary @build/c-sprite.prg http://192.168.6.64/v1/runners:run_prg",
+            "dependsOn": "build project",
+            "problemMatcher": []
+        },
+        {
+            "label": "reset C64U",
+            "type": "shell",
+            "command": "curl --fail-with-body -sS -m 10 -X PUT http://192.168.6.64/v1/machine:reset",
+            "problemMatcher": []
         }
     ]
 }
