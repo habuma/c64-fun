@@ -1,0 +1,16 @@
+{
+    "configurations": [
+        {
+            "name": "C64",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            "compilerPath": "",
+            "cppStandard": "c++20",
+            "cStandard": "c99",
+            "includePath": [
+                "/Users/habuma/Projects/c64/c64-fun/http",
+                "/Users/habuma/Projects/c64/c64-fun/http/lib/ultimate-uci-oscar64/include"
+            ]
+        }
+    ],
+    "version": 4
+}
