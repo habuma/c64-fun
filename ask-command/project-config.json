@@ -1,6 +1,6 @@
 {
-    "name": "http",
-    "description": "Project http",
+    "name": "ask",
+    "description": "ASK command for the C64 Ultimate",
     "toolkit": "oscar64",
     "sources": [
         "src/main.c"
