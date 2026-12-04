@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">How the ASK command works</title>
+  <desc id="desc">On a C64, real or emulated in VICE, the ASK BASIC wedge sends the question as an HTTP POST to /ask, using the c64sockets library and whatever network hardware the C64 has. Any server with that endpoint answers it: the sample Python proxy forwards to Ollama, and your own server, such as a Spring AI app, can use any LLM. The server asks the LLM, locally or in the cloud, and returns short plain text the C64 prints.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <pattern id="keys" x="27" y="37" width="11.5" height="10" patternUnits="userSpaceOnUse">
+      <rect x="0.75" y="0.75" width="10" height="8.5" rx="1.5" fill="#7d6856"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .label { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .sub { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+    .edge { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .zone { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; letter-spacing: 1px; }
+    .c64 { font: 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a9a3ff; }
+    .line { stroke: #57606a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="1" y="1" width="958" height="398" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+
+  <!-- Local network boundary -->
+  <rect x="16" y="16" width="598" height="368" rx="14" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="zone" x="32" y="38">YOUR NETWORK</text>
+  <text class="zone" x="912" y="38" text-anchor="end">LOCAL OR CLOUD</text>
+
+  <!-- CRT monitor showing ASK -->
+  <g transform="translate(60,50)">
+    <rect width="220" height="160" rx="12" fill="#d9cfb6" stroke="#8b7e62" stroke-width="2"/>
+    <rect x="14" y="12" width="192" height="128" rx="8" fill="#7c70da"/>
+    <rect x="28" y="24" width="164" height="104" rx="3" fill="#3e31a2"/>
+    <text class="c64" x="34" y="38">READY.</text>
+    <text class="c64" x="34" y="50">ASK "WHAT IS A SPRITE?"</text>
+    <text class="c64" x="34" y="62">A SPRITE IS A SMALL</text>
+    <text class="c64" x="34" y="74">MOVABLE IMAGE THE</text>
+    <text class="c64" x="34" y="86">VIC-II CHIP DRAWS...</text>
+    <text class="c64" x="34" y="104">READY.</text>
+    <rect x="34" y="108" width="6" height="9" fill="#a9a3ff"/>
+    <circle cx="196" cy="150" r="2.5" fill="#3fb950"/>
+    <rect x="90" y="160" width="40" height="8" fill="#b9ad92"/>
+    <rect x="60" y="167" width="100" height="8" rx="3" fill="#d9cfb6" stroke="#8b7e62"/>
+  </g>
+
+  <!-- C64 Ultimate -->
+  <g transform="translate(40,234)">
+    <path d="M14,34 C16,12 30,6 50,6 L210,6 C230,6 244,12 246,34 L256,80 Q257,90 247,90 L13,90 Q3,90 4,80 Z" fill="#d9cfb6" stroke="#8b7e62" stroke-width="2"/>
+    <rect x="24" y="34" width="190" height="46" rx="3" fill="#4b3c2f"/>
+    <rect x="27" y="37" width="184" height="40" fill="url(#keys)"/>
+    <rect x="73.75" y="67.75" width="90" height="8.5" rx="1.5" fill="#8a7462"/>
+    <g fill="#b9ad92">
+      <rect x="222" y="36" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="47" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="58" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="69" width="20" height="9" rx="1.5"/>
+    </g>
+    <circle cx="40" cy="22" r="2.5" fill="#e5484d"/>
+  </g>
+  <text class="label" x="170" y="350">C64, real or in VICE</text>
+  <text class="sub" x="170" y="368">ASK wedge → c64sockets → HTTP</text>
+
+  <!-- Server tower -->
+  <g transform="translate(440,70)">
+    <rect width="110" height="180" rx="8" fill="#2f363d" stroke="#1f2328" stroke-width="2"/>
+    <g>
+      <rect x="12" y="16" width="86" height="22" rx="3" fill="#424a53"/>
+      <rect x="20" y="25" width="46" height="4" rx="2" fill="#24292f"/>
+      <circle cx="86" cy="27" r="3" fill="#3fb950"/>
+      <rect x="12" y="46" width="86" height="22" rx="3" fill="#424a53"/>
+      <rect x="20" y="55" width="46" height="4" rx="2" fill="#24292f"/>
+      <circle cx="86" cy="57" r="3" fill="#3fb950"/>
+      <rect x="12" y="76" width="86" height="22" rx="3" fill="#424a53"/>
+      <rect x="20" y="85" width="46" height="4" rx="2" fill="#24292f"/>
+      <circle cx="86" cy="87" r="3" fill="#d29922"/>
+    </g>
+    <g fill="#424a53">
+      <rect x="20" y="114" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="122" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="130" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="138" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="146" width="70" height="3" rx="1.5"/>
+    </g>
+    <circle cx="55" cy="164" r="5" fill="none" stroke="#8c959f" stroke-width="2"/>
+  </g>
+  <text class="label" x="495" y="278">/ask server</text>
+  <text class="sub" x="495" y="296">sample Python proxy,</text>
+  <text class="sub" x="495" y="312">or your own (e.g. Spring AI)</text>
+
+  <!-- Cloud with LLM -->
+  <g transform="translate(720,90)">
+    <circle cx="60" cy="70" r="30" fill="#ddf4ff"/>
+    <circle cx="102" cy="50" r="40" fill="#ddf4ff"/>
+    <circle cx="145" cy="70" r="30" fill="#ddf4ff"/>
+    <rect x="60" y="70" width="85" height="30" fill="#ddf4ff"/>
+    <text x="102" y="80" font-size="24" font-weight="700" text-anchor="middle" fill="#0969da" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">LLM</text>
+  </g>
+  <text class="label" x="822" y="278">LLM</text>
+  <text class="sub" x="822" y="296">Ollama by default,</text>
+  <text class="sub" x="822" y="312">or any local or cloud model</text>
+
+  <!-- Edges -->
+  <path class="line" d="M300,130 H430"/>
+  <text class="edge" x="365" y="120">POST /ask</text>
+  <path class="line" d="M430,180 H300"/>
+  <text class="edge" x="365" y="198">short plain text</text>
+
+  <path class="line" d="M560,130 H745"/>
+  <text class="edge" x="680" y="120">LLM API</text>
+  <path class="line" d="M745,180 H560"/>
+  <text class="edge" x="680" y="198">answer</text>
+</svg>

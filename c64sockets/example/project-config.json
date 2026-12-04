@@ -1,0 +1,13 @@
+{
+    "name": "example",
+    "description": "c64sockets example",
+    "toolkit": "oscar64",
+    "sources": [
+        "src/main.c"
+    ],
+    "build": "debug",
+    "definitions": [],
+    "includes": [],
+    "args": [],
+    "compiler": ""
+}

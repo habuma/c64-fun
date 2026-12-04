@@ -1,0 +1,13 @@
+{
+    "name": "example-http",
+    "description": "c64http example",
+    "toolkit": "oscar64",
+    "sources": [
+        "src/main.c"
+    ],
+    "build": "debug",
+    "definitions": [],
+    "includes": [],
+    "args": [],
+    "compiler": ""
+}

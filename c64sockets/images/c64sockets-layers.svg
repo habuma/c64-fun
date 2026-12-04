@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">How c64sockets is layered</title>
+  <desc id="desc">A C program calls the small Berkeley-style c64sockets API (net_socket, net_connect, net_write, net_read, net_close), optionally through c64http for GET and POST. net_init asks each driver that was built in, in a fixed order, and every later call is passed to the first driver whose hardware answers. There are four drivers: UCI for the C64 Ultimate, Ultimate 64 and Ultimate-II+, where TCP runs in the Ultimate's firmware; RR-Net Ethernet, where the driver carries its own TCP/IP stack; WiC64, where TCP runs in the cartridge; and a Wi-Fi modem, where TCP runs in the modem.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .box { font: 600 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .boxsub { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+    .code { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0969da; text-anchor: middle; }
+    .zone { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; letter-spacing: 1px; }
+    .note { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+    .line { stroke: #57606a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="1" y="1" width="958" height="558" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+
+  <!-- Program -->
+  <rect x="250" y="24" width="460" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="box" x="480" y="44">Your C program</text>
+  <text class="boxsub" x="480" y="61">for example ASK, compiled with Oscar64</text>
+
+  <!-- Library zone -->
+  <rect x="16" y="88" width="928" height="324" rx="14" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="zone" x="32" y="110">C64SOCKETS (ON THE C64)</text>
+
+  <rect x="250" y="100" width="460" height="46" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="box" x="480" y="120">c64http (optional)</text>
+  <text class="code" x="480" y="137">http_get · http_post · http_print</text>
+
+  <rect x="250" y="164" width="460" height="54" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="box" x="480" y="185">The sockets API, Berkeley style</text>
+  <text class="code" x="480" y="205">net_socket · net_connect · net_write · net_read · net_close</text>
+
+  <rect x="250" y="236" width="460" height="46" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="box" x="480" y="256">Every call goes to one driver</text>
+  <text class="boxsub" x="480" y="273">net_init() chose it: the first built-in driver whose hardware answered</text>
+
+  <!-- Drivers -->
+  <g>
+    <rect x="34" y="318" width="210" height="80" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.5"/>
+    <text class="note" x="44" y="334">1st</text>
+    <text class="box" x="139" y="344">UCI driver</text>
+    <text class="code" x="139" y="362">-dNET_UCI</text>
+    <text class="boxsub" x="139" y="384">TCP runs in the Ultimate</text>
+
+    <rect x="260" y="318" width="210" height="80" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.5"/>
+    <text class="note" x="270" y="334">2nd</text>
+    <text class="box" x="365" y="344">Ethernet driver</text>
+    <text class="code" x="365" y="362">-dNET_ETHERNET</text>
+    <text class="boxsub" x="365" y="384">brings its own TCP/IP stack</text>
+
+    <rect x="486" y="318" width="210" height="80" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.5"/>
+    <text class="note" x="496" y="334">3rd</text>
+    <text class="box" x="591" y="344">WiC64 driver</text>
+    <text class="code" x="591" y="362">-dNET_WIC64 (default)</text>
+    <text class="boxsub" x="591" y="384">TCP runs in the cartridge</text>
+
+    <rect x="712" y="318" width="210" height="80" rx="8" fill="#ffffff" stroke="#54aeff" stroke-width="1.5"/>
+    <text class="note" x="722" y="334">4th</text>
+    <text class="box" x="817" y="344">Modem driver</text>
+    <text class="code" x="817" y="362">-dNET_MODEM</text>
+    <text class="boxsub" x="817" y="384">TCP runs in the modem</text>
+  </g>
+
+  <!-- Hardware -->
+  <text class="zone" x="172" y="448">NETWORK HARDWARE</text>
+  <g>
+    <rect x="34" y="460" width="210" height="80" rx="8" fill="#d9cfb6" stroke="#8b7e62" stroke-width="1.5"/>
+    <text class="box" x="139" y="490">C64 Ultimate</text>
+    <text class="boxsub" x="139" y="508">also Ultimate 64, Ultimate-II+</text>
+    <text class="boxsub" x="139" y="524">Command Interface (UCI)</text>
+
+    <rect x="260" y="460" width="210" height="80" rx="8" fill="#d9cfb6" stroke="#8b7e62" stroke-width="1.5"/>
+    <text class="box" x="365" y="490">RR-Net cartridge</text>
+    <text class="boxsub" x="365" y="508">CS8900A Ethernet chip</text>
+    <text class="boxsub" x="365" y="524">raw Ethernet frames</text>
+
+    <rect x="486" y="460" width="210" height="80" rx="8" fill="#d9cfb6" stroke="#8b7e62" stroke-width="1.5"/>
+    <text class="box" x="591" y="490">WiC64</text>
+    <text class="boxsub" x="591" y="508">Wi-Fi cartridge, user port</text>
+    <text class="boxsub" x="591" y="524">also emulated in VICE</text>
+
+    <rect x="712" y="460" width="210" height="80" rx="8" fill="#d9cfb6" stroke="#8b7e62" stroke-width="1.5"/>
+    <text class="box" x="817" y="490">Wi-Fi modem</text>
+    <text class="boxsub" x="817" y="508">user port, RS-232</text>
+    <text class="boxsub" x="817" y="524">AT commands</text>
+  </g>
+
+  <!-- Edges -->
+  <path class="line" d="M480,70 V97"/>
+  <path class="line" d="M480,146 V161"/>
+  <path class="line" d="M480,218 V233"/>
+  <path class="line" d="M400,282 L150,315"/>
+  <path class="line" d="M450,282 L370,315"/>
+  <path class="line" d="M510,282 L590,315"/>
+  <path class="line" d="M560,282 L810,315"/>
+  <path class="line" d="M139,398 V457"/>
+  <path class="line" d="M365,398 V457"/>
+  <path class="line" d="M591,398 V457"/>
+  <path class="line" d="M817,398 V457"/>
+  <!-- program can also call the API directly -->
+  <path class="line" d="M720,47 H760 V191 H713" stroke-dasharray="4 4"/>
+  <text class="note" x="768" y="125">or call the</text>
+  <text class="note" x="768" y="140">sockets API</text>
+  <text class="note" x="768" y="155">directly</text>
+</svg>

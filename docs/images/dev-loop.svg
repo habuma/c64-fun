@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 745" width="960" height="745" role="img" aria-labelledby="title desc">
+  <title id="title">The development loop</title>
+  <desc id="desc">VS Code with VS64 builds C with oscar64, or BASIC with petcat, into a program file. The program runs in the VICE emulator or on a C64 Ultimate. Claude Code drives both through MCP servers: VICE through its binary monitor and the C64 Ultimate through its REST API.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <pattern id="keys" x="27" y="37" width="11.5" height="10" patternUnits="userSpaceOnUse">
+      <rect x="0.75" y="0.75" width="10" height="8.5" rx="1.5" fill="#7d6856"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .label { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .sub { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+    .edge { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .c64 { font: 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a9a3ff; }
+    .line { stroke: #57606a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="1" y="1" width="958" height="743" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+
+  <!-- Laptop running VS Code -->
+  <g transform="translate(110,40)">
+    <rect width="220" height="140" rx="9" fill="#2d3136"/>
+    <rect x="8" y="8" width="204" height="122" rx="2" fill="#1e1e1e"/>
+    <rect x="8" y="8" width="26" height="114" fill="#252526"/>
+    <rect x="36" y="51" width="176" height="11" fill="#4b4b18"/>
+    <circle cx="40" cy="56.5" r="3.5" fill="#e51400"/>
+    <rect x="44" y="18" width="30" height="5" rx="2.5" fill="#569cd6"/>
+    <rect x="78" y="18" width="60" height="5" rx="2.5" fill="#dcdcaa"/>
+    <rect x="52" y="30" width="24" height="5" rx="2.5" fill="#9cdcfe"/>
+    <rect x="80" y="30" width="70" height="5" rx="2.5" fill="#ce9178"/>
+    <rect x="52" y="42" width="90" height="5" rx="2.5" fill="#dcdcaa"/>
+    <rect x="60" y="54" width="50" height="5" rx="2.5" fill="#9cdcfe"/>
+    <rect x="114" y="54" width="40" height="5" rx="2.5" fill="#b5cea8"/>
+    <rect x="60" y="66" width="80" height="5" rx="2.5" fill="#6a9955"/>
+    <rect x="52" y="78" width="40" height="5" rx="2.5" fill="#c586c0"/>
+    <rect x="96" y="78" width="50" height="5" rx="2.5" fill="#9cdcfe"/>
+    <rect x="60" y="90" width="110" height="5" rx="2.5" fill="#ce9178"/>
+    <rect x="44" y="102" width="10" height="5" rx="2.5" fill="#d4d4d4"/>
+    <rect x="8" y="122" width="204" height="8" fill="#007acc"/>
+    <path d="M-28,140 H248 L258,152 Q259,157 253,157 H-33 Q-39,157 -38,152 Z" fill="#c9cdd2" stroke="#9aa0a6"/>
+    <rect x="85" y="140" width="50" height="4" rx="2" fill="#aeb3b9"/>
+  </g>
+  <text class="label" x="220" y="222">VS Code + VS64</text>
+  <text class="sub" x="220" y="240">write and build C or BASIC</text>
+
+  <!-- Floppy disk / program file -->
+  <g transform="translate(610,55)">
+    <rect width="110" height="110" rx="5" fill="#24292f"/>
+    <rect x="0" y="18" width="5" height="10" fill="#ffffff"/>
+    <rect x="16" y="8" width="78" height="24" rx="2" fill="#f5f2e8"/>
+    <text class="mono" x="55" y="25" font-size="12" text-anchor="middle" fill="#24292f">.prg</text>
+    <circle cx="55" cy="62" r="17" fill="#d0d7de"/>
+    <circle cx="55" cy="62" r="9" fill="#24292f"/>
+    <circle cx="80" cy="62" r="3" fill="#6e7781"/>
+    <rect x="49" y="84" width="12" height="22" rx="6" fill="#6e7781"/>
+  </g>
+  <text class="label" x="665" y="190">Program file</text>
+  <text class="sub" x="665" y="208">.prg or .d64 disk image</text>
+
+  <!-- VICE emulator window -->
+  <g transform="translate(140,300)">
+    <rect width="230" height="175" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <path d="M0.75,8 a7.25,7.25 0 0 1 7.25,-7.25 h214 a7.25,7.25 0 0 1 7.25,7.25 v16 h-228.5 z" fill="#d0d7de"/>
+    <circle cx="14" cy="12" r="4" fill="#ff5f57"/>
+    <circle cx="28" cy="12" r="4" fill="#febc2e"/>
+    <circle cx="42" cy="12" r="4" fill="#28c840"/>
+    <text x="125" y="16" font-size="11" text-anchor="middle" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">VICE (x64sc)</text>
+    <rect x="10" y="32" width="210" height="133" fill="#7c70da"/>
+    <rect x="26" y="44" width="178" height="109" fill="#3e31a2"/>
+    <text class="c64" x="32" y="58">READY.</text>
+    <text class="c64" x="32" y="70">RUN</text>
+    <!-- balloon sprite -->
+    <g transform="translate(150,98)">
+      <circle r="13" fill="#ffffff"/>
+      <path d="M-5,11 L5,11 L0,17 Z" fill="#ffffff"/>
+      <path d="M0,17 q-3,6 0,12 q3,6 0,12" stroke="#ffffff" stroke-width="1.2" fill="none"/>
+    </g>
+  </g>
+  <text class="label" x="255" y="500">VICE emulator</text>
+  <text class="sub" x="255" y="518">runs on your computer</text>
+
+  <!-- C64 Ultimate -->
+  <g transform="translate(560,362)">
+    <path d="M14,34 C16,12 30,6 50,6 L210,6 C230,6 244,12 246,34 L256,80 Q257,90 247,90 L13,90 Q3,90 4,80 Z" fill="#d9cfb6" stroke="#8b7e62" stroke-width="2"/>
+    <rect x="24" y="34" width="190" height="46" rx="3" fill="#4b3c2f"/>
+    <rect x="27" y="37" width="184" height="40" fill="url(#keys)"/>
+    <rect x="73.75" y="67.75" width="90" height="8.5" rx="1.5" fill="#8a7462"/>
+    <g fill="#b9ad92">
+      <rect x="222" y="36" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="47" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="58" width="20" height="9" rx="1.5"/>
+      <rect x="222" y="69" width="20" height="9" rx="1.5"/>
+    </g>
+    <circle cx="40" cy="22" r="2.5" fill="#e5484d"/>
+  </g>
+  <!-- network symbol -->
+  <g transform="translate(838,352)" stroke="#0969da" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M-18,-6 a26,26 0 0 1 36,0"/>
+    <path d="M-11,1 a16,16 0 0 1 22,0"/>
+    <circle cx="0" cy="8" r="2.5" fill="#0969da" stroke="none"/>
+  </g>
+  <text class="label" x="690" y="500">C64 Ultimate</text>
+  <text class="sub" x="690" y="518">real hardware with a REST API</text>
+
+  <!-- Claude Code terminal -->
+  <g transform="translate(370,580)">
+    <rect width="220" height="100" rx="10" fill="#1f2328"/>
+    <circle cx="16" cy="14" r="4" fill="#ff5f57"/>
+    <circle cx="30" cy="14" r="4" fill="#febc2e"/>
+    <circle cx="44" cy="14" r="4" fill="#28c840"/>
+    <text class="mono" x="16" y="46" font-size="12" fill="#e6edf3"><tspan fill="#d97757">&gt;</tspan> run c-sprite on</text>
+    <text class="mono" x="30.5" y="62" font-size="12" fill="#e6edf3">my C64 Ultimate</text>
+    <text class="mono" x="16" y="84" font-size="12" fill="#3fb950">✓ built and deployed</text>
+  </g>
+  <text class="label" x="480" y="705">Claude Code</text>
+  <text class="sub" x="480" y="723">AI agent with MCP servers</text>
+
+  <!-- Edges -->
+  <path class="line" d="M378,115 H598"/>
+  <text class="edge" x="488" y="104" text-anchor="middle">oscar64 or petcat builds</text>
+
+  <path class="line" d="M630,224 L380,298"/>
+  <text class="edge" x="505" y="244" text-anchor="middle">load and run</text>
+
+  <path class="line" d="M682,224 L690,350"/>
+  <text class="edge" x="698" y="292">load and run</text>
+
+  <path class="line" d="M220,252 V292" stroke-dasharray="5 4"/>
+  <text class="edge" x="210" y="278" text-anchor="end">F5: debug with breakpoints</text>
+
+  <path class="line" d="M400,574 L300,532"/>
+  <text class="edge" x="350" y="586" text-anchor="end">MCP: binary monitor</text>
+
+  <path class="line" d="M560,574 L660,532"/>
+  <text class="edge" x="610" y="586">MCP: REST API</text>
+</svg>

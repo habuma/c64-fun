@@ -1,0 +1,13 @@
+{
+    "name": "ask",
+    "description": "ASK command",
+    "toolkit": "oscar64",
+    "sources": [
+        "src/main.c"
+    ],
+    "build": "debug",
+    "definitions": [],
+    "includes": [],
+    "args": [],
+    "compiler": ""
+}

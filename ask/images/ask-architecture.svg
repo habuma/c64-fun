@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">ASK architecture</title>
+  <desc id="desc">On the C64, the ASK wedge reads the question and uses the c64http and c64sockets libraries to send it over a network driver (WiC64, UCI, RR-Net or a Wi-Fi modem) as an HTTP POST to /ask. Any server with a POST /ask endpoint can answer: the included ask_proxy.py listens on port 8080 and forwards to Ollama, and a server such as a Spring AI app could use any LLM and add features like chat memory. The server calls the LLM and returns short plain text that the C64 prints.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <style>
+    .label { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .sub { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+    .box { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .boxsub { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; text-anchor: middle; }
+    .edge { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #24292f; text-anchor: middle; }
+    .zone { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; letter-spacing: 1px; }
+    .c64 { font: 9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a9a3ff; }
+    .line { stroke: #57606a; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="1" y="1" width="958" height="438" rx="16" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+
+  <!-- Zones -->
+  <rect x="16" y="16" width="304" height="408" rx="14" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="zone" x="32" y="38">THE C64 (VICE OR HARDWARE)</text>
+  <rect x="336" y="16" width="300" height="408" rx="14" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="zone" x="352" y="38">THE /ASK SERVER</text>
+  <rect x="652" y="16" width="292" height="408" rx="14" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text class="zone" x="668" y="38">THE LLM</text>
+
+  <!-- CRT monitor showing ASK -->
+  <g transform="translate(58,50)">
+    <rect width="220" height="160" rx="12" fill="#d9cfb6" stroke="#8b7e62" stroke-width="2"/>
+    <rect x="14" y="12" width="192" height="128" rx="8" fill="#7c70da"/>
+    <rect x="28" y="24" width="164" height="104" rx="3" fill="#3e31a2"/>
+    <text class="c64" x="34" y="38">READY.</text>
+    <text class="c64" x="34" y="50">ASK TELL ME A JOKE</text>
+    <text class="c64" x="34" y="62">WHY DID THE COMPUTER</text>
+    <text class="c64" x="34" y="74">GO TO THE DOCTOR?</text>
+    <text class="c64" x="34" y="86">IT HAD A VIRUS!</text>
+    <text class="c64" x="34" y="104">READY.</text>
+    <rect x="34" y="108" width="6" height="9" fill="#a9a3ff"/>
+    <circle cx="196" cy="150" r="2.5" fill="#3fb950"/>
+  </g>
+
+  <!-- Software stack on the C64 -->
+  <rect x="46" y="226" width="244" height="46" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="box" x="168" y="245">ASK wedge</text>
+  <text class="boxsub" x="168" y="261">hooks BASIC, reads the question</text>
+  <rect x="46" y="280" width="244" height="46" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="box" x="168" y="299">c64http</text>
+  <text class="boxsub" x="168" y="315">HTTP POST, reads the reply</text>
+  <rect x="46" y="334" width="244" height="46" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="box" x="168" y="353">c64sockets</text>
+  <text class="boxsub" x="168" y="369">WiC64 · UCI · RR-Net · Wi-Fi modem</text>
+  <path d="M298,282 h8 v96 h-8" fill="none" stroke="#54aeff" stroke-width="1.5"/>
+  <text class="sub" x="168" y="404">c64http + c64sockets = the c64sockets library</text>
+
+  <!-- Server options -->
+  <rect x="352" y="52" width="268" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="box" x="486" y="74">ask_proxy.py (included)</text>
+  <text class="boxsub" x="486" y="92">Python, port 8080, forwards to Ollama</text>
+  <rect x="352" y="120" width="268" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="box" x="486" y="142">or your own server</text>
+  <text class="boxsub" x="486" y="160">e.g. Spring AI: any LLM, chat memory</text>
+
+  <!-- Server tower -->
+  <g transform="translate(440,212) scale(0.85)">
+    <rect width="110" height="180" rx="8" fill="#2f363d" stroke="#1f2328" stroke-width="2"/>
+    <rect x="12" y="16" width="86" height="22" rx="3" fill="#424a53"/>
+    <rect x="20" y="25" width="46" height="4" rx="2" fill="#24292f"/>
+    <circle cx="86" cy="27" r="3" fill="#3fb950"/>
+    <rect x="12" y="46" width="86" height="22" rx="3" fill="#424a53"/>
+    <rect x="20" y="55" width="46" height="4" rx="2" fill="#24292f"/>
+    <circle cx="86" cy="57" r="3" fill="#3fb950"/>
+    <rect x="12" y="76" width="86" height="22" rx="3" fill="#424a53"/>
+    <rect x="20" y="85" width="46" height="4" rx="2" fill="#24292f"/>
+    <circle cx="86" cy="87" r="3" fill="#d29922"/>
+    <g fill="#424a53">
+      <rect x="20" y="114" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="122" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="130" width="70" height="3" rx="1.5"/>
+      <rect x="20" y="138" width="70" height="3" rx="1.5"/>
+    </g>
+    <circle cx="55" cy="160" r="5" fill="none" stroke="#8c959f" stroke-width="2"/>
+  </g>
+  <text class="label" x="486" y="390">POST /ask</text>
+  <text class="sub" x="486" y="408">question in, short text out</text>
+
+  <!-- LLM options -->
+  <rect x="668" y="52" width="260" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="box" x="798" y="74">Ollama (default)</text>
+  <text class="boxsub" x="798" y="92">llama3.2 on your computer, no key</text>
+  <rect x="668" y="120" width="260" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="box" x="798" y="142">or any LLM API</text>
+  <text class="boxsub" x="798" y="160">local or cloud, chosen by the server</text>
+
+  <!-- Cloud with LLM -->
+  <g transform="translate(696,222)">
+    <circle cx="60" cy="70" r="30" fill="#ddf4ff"/>
+    <circle cx="102" cy="50" r="40" fill="#ddf4ff"/>
+    <circle cx="145" cy="70" r="30" fill="#ddf4ff"/>
+    <rect x="60" y="70" width="85" height="30" fill="#ddf4ff"/>
+    <text x="102" y="80" font-size="24" font-weight="700" text-anchor="middle" fill="#0969da" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">LLM</text>
+  </g>
+  <text class="label" x="798" y="390">Language model</text>
+  <text class="sub" x="798" y="408">writes the answer</text>
+
+  <!-- Edges -->
+  <path class="line" d="M292,292 H432"/>
+  <text class="edge" x="362" y="282">question</text>
+  <path class="line" d="M432,318 H292"/>
+  <text class="edge" x="362" y="336">answer</text>
+
+  <path class="line" d="M538,276 H726"/>
+  <text class="edge" x="588" y="266">chat request</text>
+  <path class="line" d="M728,306 H538"/>
+  <text class="edge" x="588" y="324">reply</text>
+</svg>
